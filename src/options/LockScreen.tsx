@@ -86,7 +86,7 @@ export default function LockScreen({
   return (
     <main className="mx-auto flex min-h-[70vh] w-full max-w-[420px] items-center px-5 py-10 sm:px-8">
       <section className="w-full rounded-xl border border-border bg-card p-6">
-        <h1 className="font-display text-2xl leading-tight">Histora</h1>
+        <h1 className="text-2xl leading-tight">Histora</h1>
         <p className="mt-1 text-sm text-muted-foreground">Options are locked.</p>
 
         <form

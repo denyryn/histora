@@ -269,7 +269,7 @@ export default function AddRuleForm({
                   'relative block cursor-pointer rounded-lg border px-3 py-2 transition-colors duration-150 motion-reduce:transition-none',
                   'has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring',
                   kind === entry.value
-                    ? 'border-primary bg-muted'
+                    ? 'border-marker bg-muted'
                     : 'border-border hover:bg-accent'
                 )}
               >

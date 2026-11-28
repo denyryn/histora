@@ -106,7 +106,7 @@ export default function OptionsApp() {
   return (
     <main className="reveal mx-auto w-full max-w-[720px] px-5 pb-16 pt-8 sm:px-8">
       <header className="flex items-baseline justify-between gap-4">
-        <h1 className="font-display text-2xl leading-tight">Histora</h1>
+        <h1 className="text-2xl leading-tight">Histora</h1>
         <span className="font-mono text-xs text-muted-foreground">{version}</span>
       </header>
 

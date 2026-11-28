@@ -121,9 +121,9 @@ export default function PopupApp() {
     <main className="w-[340px] bg-background text-foreground">
       <header className="flex items-center justify-between gap-3 px-4 pt-4">
         <div className="flex items-center gap-2.5">
-          <img src="/images/icon-32.png" alt="" className="size-5 rounded-[5px]" />
+          <img src="/images/icon-32.png" alt="" className="size-5 rounded-xs" />
           <div className="flex items-baseline gap-1.5">
-            <h1 className="font-display text-xl leading-tight">Histora</h1>
+            <h1 className="text-xl leading-tight">Histora</h1>
             <span className="font-mono text-xs text-muted-foreground">{version}</span>
           </div>
         </div>
@@ -154,7 +154,7 @@ export default function PopupApp() {
           </p>
         ) : (
           <>
-            <p className="mt-1 truncate font-display text-[17px]" title={site.host}>
+            <p className="mt-1 truncate text-[17px]" title={site.host}>
               {site.host}
             </p>
 

@@ -9,7 +9,7 @@ function Switch({className, ...props}: React.ComponentProps<typeof SwitchPrimiti
       className={cn(
         'peer inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border border-border-strong bg-secondary transition-colors duration-150 motion-reduce:transition-none',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
-        'data-[state=checked]:border-primary data-[state=checked]:bg-primary',
+        'data-[state=checked]:border-marker data-[state=checked]:bg-marker',
         'disabled:cursor-not-allowed disabled:opacity-45',
         className
       )}

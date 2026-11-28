@@ -294,7 +294,7 @@ When you change matching behavior, add the case to the table-driven tests. When 
 
 ### UI
 
-The UI uses React 18, Tailwind CSS 4, local shadcn-style components, and lucide icons. Design tokens live in `src/ui/theme.css`. Keep new controls accessible: labels, visible focus, keyboard submission, and status or alert roles for messages.
+The UI uses React 18, Tailwind CSS 4, local shadcn-style components, and lucide icons. The Dark instrument kit in `design/` owns the colours, faces, spacing and motion tokens; `src/ui/theme.css` imports it and maps the app's own status tokens onto it. Read `design/README.md` before styling. Keep new controls accessible: labels, visible focus, keyboard submission, and status or alert roles for messages.
 
 ### Constraints for contributions
 
