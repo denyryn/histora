@@ -13,7 +13,6 @@ dist
 .DS_Store
 *.log
 .hallmark/
-design/
 
 # release staging (dist already ignores it; explicit for clarity)
 dist/release/

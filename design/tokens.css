@@ -1,0 +1,157 @@
+/*
+ * Dark instrument — portable design tokens.
+ *
+ * Extracted from web-ui-commentator `src/styles/tokens.css` (shipped 2026-11-27).
+ * Copy this file plus ./fonts into another extension and import it from every
+ * stylesheet that needs the system. See README.md for the design rules.
+ *
+ * Direction: near-black cool neutrals (hue 260) + ONE signal colour (hue 88).
+ * One locally bundled face carries both UI and data; hierarchy comes from size
+ * and weight, never a second family. The one idea: a mark is a signal, so the
+ * signal colour appears only on meaningful state, never decoration.
+ *
+ * `:host` is not optional. A content overlay rendered in a shadow root sees no
+ * `:root`; every var() would be undefined. Tailwind >= 4.0.1 emits `:root, :host`
+ * for the same reason, so the two agree.
+ */
+
+/* IBM Plex Mono, latin subset, bundled locally — works offline. Point the URLs
+   at the bundled files. If your bundler injects CSS as a data: URL (as a shadow
+   root stylesheet often is), inline the woff2 as a data: URL so no document
+   URL is needed to resolve the face. */
+@font-face {
+  font-family: "Plex Mono Local";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/plex-mono-latin-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Plex Mono Local";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./fonts/plex-mono-latin-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Plex Mono Local";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./fonts/plex-mono-latin-600.woff2") format("woff2");
+}
+
+/* Tailwind v4 only. Maps tokens to utility names: bg-card, text-muted-foreground,
+   rounded-lg, font-mono, etc. Drop this block if you do not use Tailwind. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-marker: var(--marker);
+  --color-marker-ink: var(--marker-ink);
+
+  --font-sans: var(--font-ui);
+  --font-mono: var(--font-code);
+
+  --radius-xs: var(--radius-mark);
+  --radius-sm: var(--radius-inner);
+  --radius-md: var(--radius-control);
+  --radius-lg: var(--radius-panel);
+  --radius-xl: var(--radius-card);
+}
+
+/* Tailwind v4 only. Scopes dark: to a .dark ancestor instead of the OS setting,
+   so the variant stays inert inside a shadow root. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root,
+:host {
+  /* One face, two roles. Weight and size carry the hierarchy. */
+  --font-ui: "Plex Mono Local", ui-monospace, "SFMono-Regular", "SF Mono", Menlo,
+    Consolas, "Liberation Mono", monospace;
+  --font-code: var(--font-ui);
+
+  /* Near-black neutrals, hue 260. Opaque surfaces read over any host page. */
+  --background: oklch(0.17 0.014 260);
+  --foreground: oklch(0.94 0.008 260);
+  --card: oklch(0.21 0.014 260);
+  --card-foreground: oklch(0.94 0.008 260);
+  --popover: oklch(0.21 0.014 260);
+  --popover-foreground: oklch(0.94 0.008 260);
+  --primary: oklch(0.3 0.014 260);
+  --primary-foreground: oklch(0.96 0.008 260);
+  --secondary: oklch(0.27 0.014 260);
+  --secondary-foreground: oklch(0.94 0.008 260);
+  --muted: oklch(0.25 0.012 260);
+  --muted-foreground: oklch(0.68 0.012 260);
+  --accent: oklch(0.32 0.014 260);
+  --accent-foreground: oklch(0.96 0.008 260);
+  --destructive: oklch(0.65 0.19 25);
+  --destructive-foreground: oklch(0.17 0.014 260);
+  --border: oklch(0.36 0.014 260);
+  --input: oklch(0.44 0.014 260);
+  --ring: oklch(0.86 0.15 88);
+
+  /* The one signal: the highlighter, retuned for the dark canvas. */
+  --marker: oklch(0.86 0.15 88);
+  --marker-ink: oklch(0.17 0.02 80);
+
+  /* Retuned fills; names kept so no caller breaks. */
+  --paper-2: oklch(0.24 0.014 260);
+  --paper-3: oklch(0.28 0.014 260);
+  --ink-2: oklch(0.38 0.014 260);
+  --shadow-raised: 0 8px 16px -8px oklch(0 0 0 / 0.6);
+
+  /* Radius: one step per nesting level, never a derivation.
+     mark 4 · inner 6 · control 8 · panel 10 · card 12.
+     Pins are circles, the one exception. */
+  --radius-mark: 4px;
+  --radius-inner: 6px;
+  --radius-control: 8px;
+  --radius-panel: 10px;
+  --radius-card: 12px;
+  --radius-pin: 999px;
+
+  /* Spacing: the 4px scale used by the utilities and the local CSS. */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+
+  /* Motion: state only, never decoration. */
+  --dur-micro: 120ms;
+  --dur-short: 160ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+
+  /* App type scale, ratio 1.125. */
+  --text-2xs: 0.625rem;
+  --text-xs: 0.6875rem;
+  --text-sm: 0.75rem;
+  --text-base: 0.875rem;
+  --text-md: 0.9375rem;
+  --text-lg: 1rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.75rem;
+}
